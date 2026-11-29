@@ -154,6 +154,20 @@ export async function hubspotWon(rec) {
   });
 }
 
+/**
+ * Update the job tracking fields on the deal. Never moves a job backwards:
+ * once someone marks it Work complete, Invoiced or Paid, only sub details update.
+ */
+const MANUAL_JOB = ["work_complete", "invoiced", "paid"];
+export async function hubspotJob(rec, props) {
+  const { dealId } = rec.hubspot || {};
+  if (!dealId || !props) return;
+  const cur = await hs("GET", `/crm/v3/objects/deals/${dealId}?properties=job_status`);
+  const out = { ...props };
+  if (MANUAL_JOB.includes(cur?.properties?.job_status)) delete out.job_status;
+  await hs("PATCH", `/crm/v3/objects/deals/${dealId}`, { properties: out });
+}
+
 // ---------- responses ----------
 export const json = (obj, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json" } });

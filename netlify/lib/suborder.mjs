@@ -22,6 +22,15 @@ export const orderTotal = (o) => Math.round(o.lines.reduce((s, l) => s + (Number
 export const subDocId = (rec, o) => `${rec.id}.${o.n}`;
 const round2 = (n) => Math.round(n * 100) / 100;
 
+/** Start dates come from a date picker as YYYY-MM-DD; older orders may hold free text. */
+export const isoDay = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(v || "") ? v : "");
+export function startLabel(v) {
+  if (!isoDay(v)) return v || "";
+  const [y, m, d] = v.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d, 12)).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+}
+const todayChicago = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
+
 /** One draft order per trade on the quote. Default sub rates = price book unit cost. */
 export function draftSubOrders(rec, allSubs = []) {
   const lines = rec.quote?.lines || [];
@@ -164,12 +173,12 @@ export function subDocPage(rec, o, { photoUrl, actionUrl, message, preview }) {
   if (o.group === "sealcoat") details = sealDetails(r.sealcoat) + tradePhotos(rec, "sealcoat", photoUrl);
 
   const respond = responded
-    ? `<p class="ok">${isWork ? `Accepted by ${esc(o.response.name)}${o.response.start ? `, planned start ${esc(o.response.start)}` : ""}.` : `Bid received from ${esc(o.response.name)}. Thanks, we'll be in touch.`}</p>`
+    ? `<p class="ok">${isWork ? `Accepted by ${esc(o.response.name)}${o.response.start ? `, planned start ${esc(startLabel(o.response.start))}` : ""}.` : `Bid received from ${esc(o.response.name)}. Thanks, we'll be in touch.`}</p>`
     : canRespond
     ? `<div class="card noprint"><h2>${isWork ? "Accept this job" : "Send your bid"}</h2>
         ${isWork ? "" : `<p class="muted">Fill in your price per unit in the scope table above.</p>`}
         <label for="r-start"><strong>${isWork ? "Planned start date" : "Earliest you could start"}</strong></label>
-        <input type="text" id="r-start" name="start" placeholder="e.g. Tue Nov 17" required>
+        <input type="date" id="r-start" name="start" min="${todayChicago()}" required>
         <label for="r-notes"><strong>Notes</strong> <span class="muted">(optional)</span></label>
         <textarea id="r-notes" name="notes" rows="3"></textarea>
         <label for="r-name"><strong>Your name</strong></label>
@@ -216,7 +225,7 @@ export function subCheckPage(rec, { actionUrl, docUrl, reviewUrl, subsUrl, messa
       <td><input type="number" min="0" step="1" name="qty_${esc(l.key)}" value="${esc(l.qty)}" ${dis} aria-label="Quantity"> <span class="muted">${esc(l.unit)}</span></td>
       <td><input type="number" min="0" step="0.01" name="rate_${esc(l.key)}" value="${esc(l.rate)}" ${dis} aria-label="Sub rate"></td></tr>`).join("");
     const checks = CHECKS.map(([k, label]) => `<label style="display:block;margin:4px 0"><input type="checkbox" name="chk_${k}" ${o.checks?.[k] ? "checked" : ""} ${dis}> ${esc(label)}</label>`).join("");
-    const resp = o.response ? `<p class="ok">${o.mode === "work" ? `Accepted by ${esc(o.response.name)}, start ${esc(o.response.start || "?")}` : `Bid from ${esc(o.response.name)}: ${money(o.response.total)} (start ${esc(o.response.start || "?")})`}${o.response.notes ? `<br><span class="muted">${esc(o.response.notes)}</span>` : ""}</p>` : "";
+    const resp = o.response ? `<p class="ok">${o.mode === "work" ? `Accepted by ${esc(o.response.name)}, start ${esc(startLabel(o.response.start) || "?")}` : `Bid from ${esc(o.response.name)}: ${money(o.response.total)} (start ${esc(startLabel(o.response.start) || "?")})`}${o.response.notes ? `<br><span class="muted">${esc(o.response.notes)}</span>` : ""}</p>` : "";
     return `<form class="card" method="POST" action="${esc(actionUrl)}">
       <input type="hidden" name="n" value="${o.n}">
       <h2>${esc(TRADES[o.group])} · ${esc(orderCode(rec, o))} <span class="muted">· ${esc(o.status)}</span></h2>
@@ -286,7 +295,7 @@ export function subResponseEmail(rec, o, checkUrl) {
   return emailShell(`
     <p style="margin-top:0"><strong>${isWork ? "Sub accepted" : "Bid received"}</strong> · ${esc(orderCode(rec, o))}</p>
     <p>${esc(o.response.name)}${o.subName ? ` (${esc(o.subName)})` : ""} · ${esc(TRADES[o.group])} at ${esc(rec.request.address)}</p>
-    <p>${isWork ? `Planned start: <strong>${esc(o.response.start || "not given")}</strong>` : `Bid total: <strong>${money(o.response.total)}</strong> vs customer price ${money(o.customerAmount)} · start ${esc(o.response.start || "?")}`}</p>
+    <p>${isWork ? `Planned start: <strong>${esc(startLabel(o.response.start) || "not given")}</strong>` : `Bid total: <strong>${money(o.response.total)}</strong> vs customer price ${money(o.customerAmount)} · start ${esc(startLabel(o.response.start) || "?")}`}</p>
     ${o.response.notes ? `<p style="background:#f6f5f2;padding:10px 12px;border-radius:8px">${esc(o.response.notes)}</p>` : ""}
     <p>${button(checkUrl, "Open sub paperwork")}</p>`);
 }
@@ -311,4 +320,29 @@ export function mergeDrafts(rec, subs = []) {
     }
   }
   return [...keep, ...drafts].sort((a, b) => a.n - b.n);
+}
+
+/**
+ * Job tracking fields for the HubSpot deal, worked out from every sub order on
+ * the quote. Job status is the least-advanced order, so a job only shows
+ * "Sub accepted" once every trade has a sub.
+ */
+const JOB_ORDER = ["needs_sub", "sent_to_sub", "bid_received", "sub_accepted"];
+export function jobFields(rec) {
+  const orders = rec.subOrders || [];
+  if (!orders.length) return null;
+  const stage = (o) => (o.status === "accepted" ? "sub_accepted" : o.status === "bid_received" ? "bid_received" : o.status === "sent" ? "sent_to_sub" : "needs_sub");
+  const job_status = orders.map(stage).sort((a, b) => JOB_ORDER.indexOf(a) - JOB_ORDER.indexOf(b))[0];
+  const sent = orders.filter((o) => o.status !== "draft");
+  const props = { job_status };
+  if (sent.length) {
+    props.sub_name = [...new Set(sent.map((o) => o.subName || o.subEmail).filter(Boolean))].join(", ");
+    const cost = sent.reduce((s, o) => s + (o.response?.total ?? (o.mode === "work" ? orderTotal(o) : 0)), 0);
+    if (cost) props.sub_cost = String(round2(cost));
+    const days = sent.map((o) => o.sentAt && new Date(o.sentAt).toLocaleDateString("en-CA", { timeZone: "America/Chicago" })).filter(Boolean).sort();
+    if (days.length) props.sub_sent_date = days[0];
+    const starts = sent.map((o) => isoDay(o.response?.start)).filter(Boolean).sort();
+    if (starts.length) props.sub_start_date = starts[0];
+  }
+  return props;
 }

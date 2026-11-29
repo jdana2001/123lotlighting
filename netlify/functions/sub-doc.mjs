@@ -1,8 +1,8 @@
 // The sub's page: work order or bid request, with accept / bid form.
 // id is "<quote id>.<order number>", signed with purpose "subdoc".
-import { getRecord, saveRecord, verify, sign, sendEmail, ownerEmail, htmlRes } from "../lib/services.mjs";
+import { getRecord, saveRecord, verify, sign, sendEmail, ownerEmail, htmlRes, hubspotOn, hubspotJob } from "../lib/services.mjs";
 import { pageShell } from "../lib/templates.mjs";
-import { subDocPage, subResponseEmail } from "../lib/suborder.mjs";
+import { subDocPage, subResponseEmail, isoDay, jobFields } from "../lib/suborder.mjs";
 
 const clean = (v, n) => String(v ?? "").trim().slice(0, n);
 
@@ -22,12 +22,13 @@ export default async (req) => {
 
   if (req.method === "POST" && !preview && o.status === "sent" && !o.response) {
     const f = new URLSearchParams(await req.text());
-    const resp = { name: clean(f.get("name"), 120), start: clean(f.get("start"), 80), notes: clean(f.get("notes"), 2000), at: new Date().toISOString() };
+    const resp = { name: clean(f.get("name"), 120), start: isoDay(clean(f.get("start"), 10)), notes: clean(f.get("notes"), 2000), at: new Date().toISOString() };
     if (o.mode === "bid") {
       resp.prices = Object.fromEntries(o.lines.map((l) => [l.key, Math.max(0, Math.round((parseFloat(f.get(`price_${l.key}`) || "0") || 0) * 100) / 100)]));
       resp.total = Math.round(o.lines.reduce((s, l) => s + l.qty * (resp.prices[l.key] || 0), 0) * 100) / 100;
     }
     if (!resp.name) message = "Please enter your name.";
+    else if (!resp.start) message = "Please pick a start date from the calendar.";
     else {
       o.response = resp;
       o.status = o.mode === "work" ? "accepted" : "bid_received";
@@ -37,6 +38,7 @@ export default async (req) => {
       const to = [ownerEmail(), ...(process.env.CHECKER_EMAIL || "").split(",")].map((s) => (s || "").trim()).filter(Boolean);
       try { if (to.length) await sendEmail({ to: [...new Set(to)], replyTo: o.subEmail, subject: `${o.mode === "work" ? "Sub accepted" : "Bid received"}: ${rec.request.address}`, html: subResponseEmail(rec, o, checkUrl) }); }
       catch (e) { console.error(e); }
+      if (hubspotOn()) { try { await hubspotJob(rec, jobFields(rec)); } catch (e) { console.error(e); } }
       message = o.mode === "work" ? "Thanks, the job is confirmed. We'll send site access details if needed." : "Thanks, your bid is in.";
     }
   }

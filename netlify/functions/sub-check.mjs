@@ -1,9 +1,9 @@
 // Checker page for sub paperwork (link in the "ready to check" email and on the
 // owner review page). Edit the drafted orders, tick the checklist, send to subs.
-import { getRecord, saveRecord, verify, sign, sendEmail, ownerEmail, siteUrl, htmlRes } from "../lib/services.mjs";
+import { getRecord, saveRecord, verify, sign, sendEmail, ownerEmail, siteUrl, htmlRes, hubspotOn, hubspotJob } from "../lib/services.mjs";
 import { pageShell } from "../lib/templates.mjs";
 import { loadSubs } from "../lib/subs.mjs";
-import { mergeDrafts, subCheckPage, subOrderEmail, subDocId, orderCode, CHECKS } from "../lib/suborder.mjs";
+import { mergeDrafts, subCheckPage, subOrderEmail, subDocId, orderCode, CHECKS, jobFields } from "../lib/suborder.mjs";
 
 const clean = (v, n) => String(v ?? "").trim().slice(0, n);
 const okEmail = (e) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e);
@@ -65,6 +65,7 @@ export default async (req) => {
               o.status = "sent"; o.sentAt = new Date().toISOString();
               o.history.push({ at: o.sentAt, what: `Sent to ${o.subEmail}, checked by ${o.checkedBy}` });
               message = `${orderCode(rec, o)} sent to ${o.subEmail}.`;
+              if (hubspotOn()) { try { await saveRecord(rec); await hubspotJob(rec, jobFields(rec)); } catch (e) { console.error(e); } }
             } catch (e) { console.error(e); message = "Email failed: " + e.message.slice(0, 160); }
           }
         } else message = "Saved.";

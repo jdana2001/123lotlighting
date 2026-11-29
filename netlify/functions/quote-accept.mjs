@@ -1,7 +1,7 @@
 // Customer accepts the quote (link in the quote email). Notifies the owner and
 // moves the HubSpot deal to "Won: Job Approved".
-import { getRecord, saveRecord, verify, sendEmail, ownerEmail, hubspotOn, hubspotWon, htmlRes, link } from "../lib/services.mjs";
-import { mergeDrafts, checkerEmail } from "../lib/suborder.mjs";
+import { getRecord, saveRecord, verify, sendEmail, ownerEmail, hubspotOn, hubspotWon, hubspotJob, htmlRes, link } from "../lib/services.mjs";
+import { mergeDrafts, checkerEmail, jobFields } from "../lib/suborder.mjs";
 import { loadSubs } from "../lib/subs.mjs";
 import { RULES } from "../lib/pricebook.mjs";
 import { acceptPage, pageShell, ownerAcceptedEmail } from "../lib/templates.mjs";
@@ -30,7 +30,10 @@ export default async (req) => {
     const checkers = (process.env.CHECKER_EMAIL || "").split(",").map((s) => s.trim()).filter(Boolean);
     try { if (checkers.length && rec.subOrders.some((o) => o.status === "draft")) await sendEmail({ to: checkers, replyTo: ownerEmail() || undefined, subject: `Check sub paperwork: ${rec.request.company || rec.request.address} (${rec.id})`, html: checkerEmail(rec, checkUrl) }); }
     catch (e) { console.error(e); }
-    if (hubspotOn()) { try { await hubspotWon(rec); } catch (e) { console.error(e); } }
+    if (hubspotOn()) {
+      try { await hubspotWon(rec); } catch (e) { console.error(e); }
+      try { await hubspotJob(rec, jobFields(rec) || { job_status: "needs_sub" }); } catch (e) { console.error(e); }
+    }
   }
   return htmlRes(acceptPage(rec, { actionUrl: self, done: rec.status === "accepted", expired: expired && rec.status !== "accepted" }));
 };
