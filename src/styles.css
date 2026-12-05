@@ -7,8 +7,8 @@
   --muted: #5b6068;
   --concrete: #eeece8;
   --paper: #ffffff;
-  --orange: #e2581a;
-  --orange-dark: #b9450f;
+  --orange: #3B2F8F;
+  --orange-dark: #2C2370;
   --lane: #f2c230;
   --rule: #d9d6d0;
   --radius: 4px;
@@ -366,3 +366,14 @@ p { margin: 0 0 1em; max-width: 68ch; }
 .price-table th, .price-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); }
 .price-table th { background: var(--concrete); font-weight: 600; }
 .price-table td:last-child, .price-table th:last-child { text-align: right; white-space: nowrap; }
+
+/* 123 brand logo (job-site stencil), Dec 2026 */
+:root { --accent-on-dark: #8A7FE0; }
+.brand { align-items: stretch; gap: 10px; }
+.brand-hz { width: 9px; flex: none; border-radius: 2px; background: repeating-linear-gradient(-45deg, #FFC21A 0 5px, #1C1F24 5px 10px); }
+.brand-txt { display: flex; flex-direction: column; gap: 2px; font-family: "Big Shoulders Stencil", var(--head); font-weight: 900; text-transform: uppercase; font-size: 1.4rem; line-height: .86; letter-spacing: .01em; }
+.brand-123 { color: var(--accent-on-dark); }
+.brand-name { color: #fff; }
+.nav a:hover, .nav a[aria-current="page"] { text-decoration-color: var(--accent-on-dark); }
+.btn-primary, .btn-primary:hover { color: #fff; }
+@media (max-width: 760px) { .brand-txt { font-size: 1.15rem; } }
