@@ -233,7 +233,7 @@ NAV = [
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">')
+         '<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&family=Big+Shoulders+Stencil:wght@900&display=swap" rel="stylesheet">')
 
 
 def header(path):
@@ -243,7 +243,7 @@ def header(path):
     links += '<a class="nav-quote" href="/quote/">Get a Quote</a>'
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap">
-  <a class="brand" href="/" aria-label="123 Lot Lighting home"><span class="brand-mark">123</span>Lot Lighting</a>
+  <a class="brand" href="/" aria-label="123 Lot Lighting home"><span class="brand-hz" aria-hidden="true"></span><span class="brand-txt"><span class="brand-123">123</span><span class="brand-name">Lot Lighting</span></span></a>
   <nav class="nav" id="nav" aria-label="Main">{links}</nav>
   <button class="menu-btn" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
   <div class="head-cta">{phone_link("head-phone")}<a class="btn btn-primary" href="/quote/">Get a Quote</a></div>
@@ -1044,8 +1044,8 @@ NOT_FOUND = page("/404.html", "Page not found | 123 Lot Lighting", "Page not fou
                  sub_hero("That page isn't here", 'Try the <a href="/" style="color:#fff">home page</a>, or request a quote.')).replace(
                  '<link rel="canonical" href="https://123lotlighting.com/404.html">', "")
 
-FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#e2581a"/>'
-           '<text x="32" y="42" text-anchor="middle" font-family="Arial Narrow,Arial,sans-serif" font-weight="700" font-size="26" fill="#fff">123</text></svg>')
+FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#3B2F8F"/>'
+           '<text x="32" y="42" text-anchor="middle" font-family="Arial Narrow,Arial,sans-serif" font-weight="700" font-size="26" fill="#FFC21A">123</text></svg>')
 
 
 def llms_txt():
