@@ -263,7 +263,7 @@ def footer():
     <div><h4>Who we serve</h4><ul>{ind}</ul></div>
     <div><h4>Service area</h4><ul>{cty}<li><a href="/service-area/">All areas</a></li></ul></div>
   </div>
-  <div class="foot-bottom"><span>© 2026 123 Lot Lighting</span><span><a href="/privacy/">Privacy</a></span></div>
+  <div class="foot-bottom"><span>© 2026 123 Lot Lighting, a 123 Pothole Repair, LLC company</span><span><a href="/privacy/">Privacy</a></span></div>
 </div></footer>'''
 
 
@@ -367,6 +367,7 @@ schema_home = {
     "@type": "HomeAndConstructionBusiness",
     "@id": BIZ_ID,
     "name": CONFIG["name"],
+    "legalName": "123 Pothole Repair, LLC",
     "url": CONFIG["domain"],
     "image": OG_IMAGE,
     "logo": CONFIG["domain"] + "/favicon.svg",
