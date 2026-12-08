@@ -11,6 +11,7 @@ import shutil
 from pathlib import Path
 
 from visuals import HERO_STALLS, ICONS
+from subpage import sub_page
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "site"
@@ -263,7 +264,7 @@ def footer():
     <div><h4>Who we serve</h4><ul>{ind}</ul></div>
     <div><h4>Service area</h4><ul>{cty}<li><a href="/service-area/">All areas</a></li></ul></div>
   </div>
-  <div class="foot-bottom"><span>© 2026 123 Lot Lighting, a 123 Pothole Repair, LLC company</span><span><a href="/privacy/">Privacy</a></span></div>
+  <div class="foot-bottom"><span>© 2026 123 Lot Lighting, a 123 Pothole Repair, LLC company</span><span><a href="/subcontractors/">Subcontractors</a> · <a href="/privacy/">Privacy</a></span></div>
 </div></footer>'''
 
 
@@ -1014,6 +1015,14 @@ add("/thank-you/", "Thanks | 123 Lot Lighting", "Your quote request was received
     sub_hero("Thanks, we've got your request",
              f"We'll review your request and email your quote, usually within {val('response')}. Need it sooner? Call {val('phone')}.", buttons=False))
 
+# Subcontractors --------------------------------------------------------------
+SUB = {
+    'brand': 'lighting', 'legal': '123 Pothole Repair, LLC', 'work': 'parking lot lighting repairs', 'customers': 'property managers, strip centers, HOAs and schools', 'services': [('repair', 'Light repair and troubleshooting'), ('led', 'LED retrofits'), ('pole', 'Pole and base replacement'), ('wiring', 'Underground wiring and boring'), ('controls', 'Timers, photocells and controls')], 'methods': [], 'other_hint': 'e.g. building wall packs, signs', 'equipment_hint': 'e.g. bucket truck (reach in ft), boring rig', 'winter_label': 'Winter and emergency calls?'}
+SUB["name"] = CONFIG["name"]
+add("/subcontractors/", f"Subcontractors: Work With Us | {CONFIG['name']}",
+    'Electrical contractors in DuPage and Will County: get steady parking lot lighting work with clear scopes and fixed rates.',
+    sub_page(SUB, sub_hero, phone_link))
+
 # Contact ---------------------------------------------------------------------
 add("/contact/", "Contact | 123 Lot Lighting",
     "Contact 123 Lot Lighting for parking lot light repair and LED upgrades in DuPage and Will County.",
@@ -1092,6 +1101,7 @@ def build():
         target.write_text(doc, encoding="utf-8")
     (OUT / "404.html").write_text(NOT_FOUND, encoding="utf-8")
     shutil.copy(SRC / "styles.css", OUT / "styles.css")
+    shutil.copy(SRC / "subapply.js", OUT / "subapply.js")
     shutil.copy(SRC / "quote.js", OUT / "quote.js")
     if (SRC / "vendor").exists():
         shutil.copytree(SRC / "vendor", OUT / "vendor")

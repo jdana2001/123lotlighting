@@ -19,6 +19,21 @@ export async function getPhoto(id, n) {
 export const getSubs = async () => (await store().get("config/subs", { type: "json" })) || null;
 export const saveSubs = (subs) => store().setJSON("config/subs", subs);
 
+// Subcontractor applications from the /subcontractors/ page.
+export const saveSubApp = (app) => { app.updatedAt = new Date().toISOString(); return store().setJSON(`subapp/${app.id}`, app); };
+export const getSubApp = (id) => store().get(`subapp/${id}`, { type: "json" });
+export const saveSubFile = (id, n, b64) => store().set(`subfile/${id}/${n}`, Buffer.from(b64, "base64"));
+export async function getSubFile(id, n) {
+  const ab = await store().get(`subfile/${id}/${n}`, { type: "arrayBuffer" });
+  return ab ? Buffer.from(ab) : null;
+}
+export const markSubPending = (id) => store().set(`subpending/${id}`, new Date().toISOString());
+export const clearSubPending = (id) => store().delete(`subpending/${id}`);
+export async function listSubPending() {
+  const { blobs } = await store().list({ prefix: "subpending/" });
+  return blobs.map((b) => b.key.slice(11));
+}
+
 // Pending index: requests waiting for (or stuck in) AI processing.
 export const markPending = (id) => store().set(`pending/${id}`, new Date().toISOString());
 export const clearPending = (id) => store().delete(`pending/${id}`);
@@ -62,17 +77,19 @@ export const link = (fn, purpose, id, base) =>
   `${base || siteUrl()}/.netlify/functions/${fn}?id=${encodeURIComponent(id)}&t=${sign(purpose, id)}`;
 
 // ---------- email (Resend) ----------
-export async function sendEmail({ to, subject, html, replyTo, bcc }) {
+export async function sendEmail({ to, subject, html, replyTo, bcc, cc, attachments, from }) {
   const key = process.env.RESEND_API_KEY;
   if (!key) throw new Error("RESEND_API_KEY is not set");
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: process.env.QUOTE_FROM_EMAIL || "123 Lot Lighting <quotes@123lotlighting.com>",
+      from: from || process.env.QUOTE_FROM_EMAIL || "123 Lot Lighting <quotes@123lotlighting.com>",
       to: Array.isArray(to) ? to : [to],
       ...(bcc ? { bcc: Array.isArray(bcc) ? bcc : [bcc] } : {}),
+      ...(cc ? { cc: Array.isArray(cc) ? cc : [cc] } : {}),
       ...(replyTo ? { reply_to: replyTo } : {}),
+      ...(attachments?.length ? { attachments } : {}),
       subject, html,
     }),
   });
@@ -89,7 +106,7 @@ export const STAGES = {
 };
 export const hubspotOn = () => Boolean(process.env.HUBSPOT_TOKEN);
 
-async function hs(method, path, body) {
+export async function hs(method, path, body) {
   const res = await fetch(`https://api.hubapi.com${path}`, {
     method,
     headers: { Authorization: `Bearer ${process.env.HUBSPOT_TOKEN}`, "Content-Type": "application/json" },
