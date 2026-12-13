@@ -377,3 +377,8 @@ p { margin: 0 0 1em; max-width: 68ch; }
 .nav a:hover, .nav a[aria-current="page"] { text-decoration-color: var(--accent-on-dark); }
 .btn-primary, .btn-primary:hover { color: #fff; }
 @media (max-width: 760px) { .brand-txt { font-size: 1.15rem; } }
+
+/* Before and after */
+.ba { margin: 28px 0 0; }
+.ba img { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; border-radius: 10px; box-shadow: 0 14px 32px rgba(0,0,0,0.18); }
+.ba figcaption { color: var(--muted); font-size: 0.95rem; margin-top: 10px; }

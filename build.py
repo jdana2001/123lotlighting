@@ -456,6 +456,7 @@ add("/", "Parking Lot Light Repair & LED Upgrades | DuPage & Will County | 123 L
     <li><strong>Tenant complaints</strong><span>Employees leaving after dark notice every light that's out, and so do your tenants.</span></li>
     <li><strong>Energy cost</strong><span>Old metal halide heads burn power all night. LED often cuts lighting wattage by half or more.</span></li>
   </ul>
+  <figure class="ba">{photo("before-after", "A shopping center parking lot at night before and after an LED lighting upgrade")}<figcaption>Example of a lot before and after an LED upgrade.</figcaption></figure>
 </div></section>
 
 <section class="section section-alt"><div class="wrap">
@@ -571,7 +572,7 @@ add("/led-lighting-upgrades/", "LED Parking Lot Lighting Upgrades | 123 Lot Ligh
     "Replace metal halide and sodium parking lot lights with LED. Brighter, more even light, lower power bills and possible ComEd incentives. DuPage and Will County.",
     sub_hero("LED parking lot lighting upgrades",
              "Old metal halide heads are dim, orange and expensive to run. LED fixtures light the lot evenly and often use half the power or less.")
-    + content_page(photo("led-lighting-upgrades", "Bright LED parking lot lights at dusk", "svc-photo") + f'''
+    + content_page(photo("before-after", "A parking lot at night before and after an LED upgrade", "svc-photo") + f'''
 <h2>Why upgrade</h2>
 {ul(["<strong>Lower power bills.</strong> LED often cuts lighting wattage by half or more.",
      "<strong>Far fewer repairs.</strong> LED fixtures last many years longer than metal halide lamps.",
