@@ -258,7 +258,7 @@ def footer():
     return f'''<footer class="site-foot"><div class="wrap">
   <div class="foot-grid">
     <div><h4>123 Lot Lighting</h4>
-      <p>Parking lot light repair, LED upgrades, wall packs, light poles and lighted signs for {CONFIG["area"]}.</p>
+      <p>Parking lot light repair, LED upgrades, wall packs, light poles and lighted signs for commercial properties.</p>
       <p>{phone_link()}<br>{email_link()}<br>{val("hours")}</p></div>
     <div><h4>Services</h4><ul>{svc}<li><a href="/parking-lot-lighting-cost/">Lighting cost</a></li></ul></div>
     <div><h4>Who we serve</h4><ul>{ind}</ul></div>
@@ -439,10 +439,10 @@ DAYTIME_NOTE = ('<div class="callout"><p><strong>Done in daylight.</strong> We t
                 'during normal working hours, with no after-dark visits needed.</p></div>')
 
 # Home -----------------------------------------------------------------------
-add("/", "Parking Lot Light Repair & LED Upgrades | DuPage & Will County | 123 Lot Lighting",
-    "Parking lot light repair, LED upgrades, wall packs, light poles and lighted signs for commercial properties, HOAs and schools in DuPage and Will County. Free quotes.",
+add("/", "Parking Lot Light Repair & LED Upgrades | 123 Lot Lighting",
+    "Parking lot light repair, LED upgrades, wall packs, light poles and lighted signs for commercial properties, HOAs and schools. Free quotes.",
     f'''<section class="hero"><div class="wrap hero-grid"><div>
-  <p class="kicker">Serving DuPage and Will County</p>
+  <p class="kicker">Serving commercial properties</p>
   <h1>Parking lot lights fixed fast, without the runaround</h1>
   <p class="lead">Dark poles, flickering heads and dead wall packs repaired or upgraded to LED, scheduled around your business. Fixed quotes from a fixture count and an address.</p>
   <div class="btns"><a class="btn btn-primary" href="/quote/">Request a Quote</a>{phone_link("btn btn-ghost", "Call " + val("phone"))}</div>
@@ -481,7 +481,7 @@ add("/", "Parking Lot Light Repair & LED Upgrades | DuPage & Will County | 123 L
 
 <section class="section"><div class="wrap">
   <h2>Who we serve</h2>
-  <p class="intro">Property managers, shopping centers, HOAs, hospitals, schools and warehouses across DuPage and Will County.</p>
+  <p class="intro">Property managers, shopping centers, HOAs, hospitals, schools and warehouses.</p>
   <ul class="audiences">{aud}</ul>
 </div></section>
 
@@ -491,7 +491,7 @@ add("/", "Parking Lot Light Repair & LED Upgrades | DuPage & Will County | 123 L
 
 # Services hub ----------------------------------------------------------------
 add("/services/", "Parking Lot Lighting Services | 123 Lot Lighting",
-    "Parking lot light repair, LED upgrades, wall packs, light pole replacement, lighted sign repair and lighting maintenance in DuPage and Will County.",
+    "Parking lot light repair, LED upgrades, wall packs, light pole replacement, lighted sign repair and lighting maintenance.",
     sub_hero("Parking lot lighting services", "Everything that lights up a parking lot, from the pole heads to the sign out front.")
     + f'<section class="section"><div class="wrap"><div class="services">{services_rows}</div>'
     + '<p style="margin-top:24px">Wondering what it costs? See our <a href="/parking-lot-lighting-cost/">parking lot lighting price list</a>.</p></div></section>'
@@ -550,7 +550,7 @@ PAGE_FAQ["/lighting-maintenance-plans/"] = [
 
 # Service pages ---------------------------------------------------------------
 add("/parking-lot-light-repair/", "Parking Lot Light Repair | 123 Lot Lighting",
-    "Parking lot lights out, flickering or on at the wrong time? We repair pole lights, lamps, drivers, photocells and wiring in DuPage and Will County. Free quotes.",
+    "Parking lot lights out, flickering or on at the wrong time? We repair pole lights, lamps, drivers, photocells and wiring. Free quotes.",
     sub_hero("Parking lot light repair",
              "One dark pole makes the whole lot feel unsafe. We find out why it's out and fix it, usually in a single daytime visit.")
     + content_page(photo("parking-lot-light-repair", "Parking lot light poles", "svc-photo") + f'''
@@ -569,7 +569,7 @@ add("/parking-lot-light-repair/", "Parking Lot Light Repair | 123 Lot Lighting",
 ''') + cta_band())
 
 add("/led-lighting-upgrades/", "LED Parking Lot Lighting Upgrades | 123 Lot Lighting",
-    "Replace metal halide and sodium parking lot lights with LED. Brighter, more even light, lower power bills and possible ComEd incentives. DuPage and Will County.",
+    "Replace metal halide and sodium parking lot lights with LED. Brighter, more even light, lower power bills and possible ComEd incentives.",
     sub_hero("LED parking lot lighting upgrades",
              "Old metal halide heads are dim, orange and expensive to run. LED fixtures light the lot evenly and often use half the power or less.")
     + content_page(photo("before-after", "A parking lot at night before and after an LED upgrade", "svc-photo") + f'''
@@ -587,7 +587,7 @@ add("/led-lighting-upgrades/", "LED Parking Lot Lighting Upgrades | 123 Lot Ligh
 ''') + cta_band("Light the lot for less.", "Send your fixture count and we'll quote the upgrade, with any rebate noted."))
 
 add("/wall-packs-building-lights/", "Wall Pack & Building Light Repair | 123 Lot Lighting",
-    "Wall packs, entrance, canopy and loading dock lights repaired or replaced with LED for commercial buildings in DuPage and Will County.",
+    "Wall packs, entrance, canopy and loading dock lights repaired or replaced with LED for commercial buildings.",
     sub_hero("Wall packs and building lights",
              "The lights on the building matter as much as the ones on the poles. They're what light the doors, walkways and docks.")
     + content_page(photo("wall-packs-building-lights", "Lit parking structure", "svc-photo") + f'''
@@ -602,7 +602,7 @@ add("/wall-packs-building-lights/", "Wall Pack & Building Light Repair | 123 Lot
 ''') + cta_band())
 
 add("/light-pole-repair-replacement/", "Light Pole Repair & Replacement | 123 Lot Lighting",
-    "Knocked-down, leaning and rusted parking lot light poles made safe and replaced, with fixtures rehung. DuPage and Will County.",
+    "Knocked-down, leaning and rusted parking lot light poles made safe and replaced, with fixtures rehung.",
     sub_hero("Light pole repair and replacement",
              "Plows, delivery trucks and rust take poles down. We make the site safe, replace the pole and get the light back on.")
     + content_page(photo("light-pole-repair-replacement", "A leaning parking lot light pole", "svc-photo") + f'''
@@ -618,7 +618,7 @@ add("/light-pole-repair-replacement/", "Light Pole Repair & Replacement | 123 Lo
 ''') + cta_band())
 
 add("/lighted-sign-repair/", "Lighted Sign Repair & LED Retrofits | 123 Lot Lighting",
-    "Pylon, monument and building signs relit, with LED retrofits for dim or dark sign cabinets. Commercial properties in DuPage and Will County.",
+    "Pylon, monument and building signs relit, with LED retrofits for dim or dark sign cabinets. Commercial properties.",
     sub_hero("Lighted sign repair",
              "Your sign is the first thing people see from the road. When half of it is dark, they notice.")
     + content_page(f'''
@@ -633,7 +633,7 @@ add("/lighted-sign-repair/", "Lighted Sign Repair & LED Retrofits | 123 Lot Ligh
 ''') + cta_band())
 
 add("/lighting-maintenance-plans/", "Parking Lot Lighting Maintenance Plans | 123 Lot Lighting",
-    "Scheduled parking lot lighting checks and repairs for property managers and commercial owners in DuPage and Will County.",
+    "Scheduled parking lot lighting checks and repairs for property managers and commercial owners.",
     sub_hero("Lighting maintenance plans",
              "Stop waiting for complaints. We check every light on a schedule and fix what's out on the same visit.")
     + content_page(photo("lighting-maintenance-plans", "Parking lot light poles at dusk", "svc-photo") + f'''
@@ -673,18 +673,18 @@ COST_FAQ = [
     ("Does the price include the lift?",
      "Yes. Repair and fixture prices include the lift or bucket truck. Pole replacement includes rehanging the fixture."),
 ]
-add("/parking-lot-lighting-cost/", "Parking Lot Lighting Cost (2026) | DuPage & Will County | 123 Lot Lighting",
-    f"What parking lot lighting costs in DuPage and Will County: {rng(P['LT_REPAIR'])} per light repair, {rng(P['LT_LED_POLE'])} per LED pole light, "
+add("/parking-lot-lighting-cost/", "Parking Lot Lighting Cost (2026) | 123 Lot Lighting",
+    f"What parking lot lighting costs: {rng(P['LT_REPAIR'])} per light repair, {rng(P['LT_LED_POLE'])} per LED pole light, "
     f"{money(P['MIN'])} minimum. Price list and example jobs.",
     sub_hero("How much does parking lot lighting cost?",
-             f"Repairs run {rng(P['LT_REPAIR'])} per fixture and LED pole lights {rng(P['LT_LED_POLE'])} installed in DuPage and Will County, "
+             f"Repairs run {rng(P['LT_REPAIR'])} per fixture and LED pole lights {rng(P['LT_LED_POLE'])} installed, "
              f"with a {money(P['MIN'])} job minimum. Here are our price ranges and what typical jobs come to.")
     + content_page(f'''<h2>Example jobs</h2>
 <div class="table-wrap"><table class="price-table"><thead><tr><th>Job</th><th>Typical range</th></tr></thead>
 <tbody>{cost_rows}</tbody></table></div>
 <h2>Price ranges</h2>
 <div class="table-wrap"><table class="price-table"><thead><tr><th>Item</th><th>Typical range</th></tr></thead><tbody>{unit_rows}</tbody></table></div>
-<p>Lighting jobs have a {money(P["MIN"])} minimum. Ranges are for {CONFIG["area"]}, before any utility incentive. Your exact price depends on the fixtures and is confirmed on site before any work.</p>
+<p>Lighting jobs have a {money(P["MIN"])} minimum. Ranges are typical for our service area, before any utility incentive. Your exact price depends on the fixtures and is confirmed on site before any work.</p>
 <h2>What changes the price</h2>
 {ul([
         "<strong>Number of fixtures.</strong> The biggest factor. Fixing several lights on one visit spreads the lift and trip cost.",
@@ -746,7 +746,7 @@ IND_CONTENT = {
          "Written quotes for board and purchasing approval"],
         "Plan your lighting work for summer break and lock in your dates."),
     "industrial": ("Warehouses & Industrial", "Warehouse & Truck Court Lighting | 123 Lot Lighting",
-        "Truck court, dock, yard and employee lot lighting repair and LED upgrades for warehouses in DuPage and Will County.",
+        "Truck court, dock, yard and employee lot lighting repair and LED upgrades for warehouses.",
         "Lighting for truck courts, docks and employee lots",
         "Shift changes and yard moves happen in the dark. Lit docks and walkways keep people safe and trailers moving.",
         ["Yard and truck-court pole lights",
@@ -764,8 +764,8 @@ for slug, (label, title, desc, h1, lead, bullets, cta) in IND_CONTENT.items():
         + cta_band(), crumb=label)
 
 add("/who-we-serve/", "Who We Serve | 123 Lot Lighting",
-    "Parking lot lighting for property managers, shopping centers, HOAs, hospitals, schools and warehouses in DuPage and Will County.",
-    sub_hero("Who we serve", "Commercial, community and industrial properties across DuPage and Will County.")
+    "Parking lot lighting for property managers, shopping centers, HOAs, hospitals, schools and warehouses.",
+    sub_hero("Who we serve", "Commercial, community and industrial properties.")
     + '<section class="section"><div class="wrap"><div class="services">'
     + "".join(f'<div class="service-row"><h3><a href="/{s}/">{IND_CONTENT[s][0]}</a></h3><p>{IND_CONTENT[s][4]}</p><a class="more" href="/{s}/">Details</a></div>' for s, _ in INDUSTRIES)
     + "</div></div></section>" + cta_band())
@@ -811,18 +811,18 @@ for slug, city, detail in CITIES:
 
 city_list = "".join(f'<li><a href="/{s}/">{c}</a></li>' for s, c, _ in CITIES)
 add("/service-area/", "Service Area | 123 Lot Lighting",
-    "123 Lot Lighting serves parking lots and commercial properties across DuPage and Will County, Illinois.",
-    sub_hero("Service area", "Parking lots and commercial properties across DuPage and Will County, Illinois.")
+    "The towns where 123 Lot Lighting serves parking lots and commercial properties.",
+    sub_hero("Service area", "The towns we serve, listed by county.")
     + f'''<section class="section"><div class="wrap">
 <h2>Cities we serve</h2><ul class="city-links">{city_list}</ul>
-<p style="margin-top:20px">Don't see your town? If it's in DuPage or Will County, we cover it. <a href="/quote/">Request a quote</a>.</p>
+<p style="margin-top:20px">Don't see your town? Ask us. <a href="/quote/">Request a quote</a>.</p>
 </div></section>''' + cta_band())
 
 # About -----------------------------------------------------------------------
 add("/about/", "About | 123 Lot Lighting",
-    "123 Lot Lighting is a locally owned parking lot lighting company serving DuPage and Will County.",
+    "123 Lot Lighting is a locally owned parking lot lighting company.",
     sub_hero("Local, owner-run parking lot lighting",
-             "A locally owned company serving DuPage and Will County, and a sister company of 123 Pothole Repair and 123 Lot Striping.")
+             "A locally owned company and a sister company of 123 Pothole Repair and 123 Lot Striping.")
     + content_page(f'''<h2>Why we started</h2>
 <p>Getting a few lights fixed shouldn't mean a week of phone tag with an electrician who doesn't want a small job. Send an address and how many lights are out, and you should have a price.</p>
 <p>We built a company around that. We answer quickly, schedule around your business, and send you a list of what we fixed when the job is done.</p>
@@ -835,7 +835,7 @@ add("/about/", "About | 123 Lot Lighting",
 
 # Quote -----------------------------------------------------------------------
 add("/quote/", "Get a Lighting Quote | 123 Lot Lighting",
-    "Fixed-price parking lot lighting quotes from your fixture counts, plus striping, sealcoating and pothole repair on the same visit. DuPage and Will County.",
+    "Fixed-price parking lot lighting quotes from your fixture counts, plus striping, sealcoating and pothole repair on the same visit.",
     sub_hero("Get a quote",
              "Tell us about your lights and we'll email you a written, fixed-price quote. Need work on the pavement too? Add it here.", buttons=False)
     + f'''<section class="section"><div class="wrap">
@@ -1021,19 +1021,19 @@ SUB = {
     'brand': 'lighting', 'legal': '123 Pothole Repair, LLC', 'work': 'parking lot lighting repairs', 'customers': 'property managers, strip centers, HOAs and schools', 'services': [('repair', 'Light repair and troubleshooting'), ('led', 'LED retrofits'), ('pole', 'Pole and base replacement'), ('wiring', 'Underground wiring and boring'), ('controls', 'Timers, photocells and controls')], 'methods': [], 'other_hint': 'e.g. building wall packs, signs', 'equipment_hint': 'e.g. bucket truck (reach in ft), boring rig', 'winter_label': 'Winter and emergency calls?'}
 SUB["name"] = CONFIG["name"]
 add("/subcontractors/", f"Subcontractors: Work With Us | {CONFIG['name']}",
-    'Electrical contractors in DuPage and Will County: get steady parking lot lighting work with clear scopes and fixed rates.',
+    'Electrical contractors: get steady parking lot lighting work with clear scopes and fixed rates.',
     sub_page(SUB, sub_hero, phone_link))
 
 # Contact ---------------------------------------------------------------------
 add("/contact/", "Contact | 123 Lot Lighting",
-    "Contact 123 Lot Lighting for parking lot light repair and LED upgrades in DuPage and Will County.",
+    "Contact 123 Lot Lighting for parking lot light repair and LED upgrades.",
     sub_hero("Contact 123 Lot Lighting", "The fastest way to a price is the quote form.")
     + f'''<section class="section"><div class="wrap">
 <ul class="contact-list">
   <li><strong>Phone</strong> {phone_link()}</li>
   <li><strong>Email</strong> {email_link()}</li>
   <li><strong>Hours</strong> {val("hours")}</li>
-  <li><strong>Service area</strong> {CONFIG["area"]}</li>
+  <li><strong>Service area</strong> <a href="/service-area/">See the towns we serve</a></li>
 </ul>
 <a class="btn btn-primary" href="/quote/">Request a Quote</a>
 </div></section>''')
@@ -1067,12 +1067,12 @@ def llms_txt():
     faq = "\n".join(f"- **{_plain(q)}** {_plain(a)}" for q, a in HOME_FAQ)
     return f"""# {CONFIG["name"]}
 
-> Locally owned parking lot lighting company serving {CONFIG["area"]}: light repair, LED upgrades, wall packs and building lights, light pole repair and replacement, lighted sign repair and lighting maintenance plans. Fixed-price quotes from a fixture count and an address.
+> Locally owned parking lot lighting company: light repair, LED upgrades, wall packs and building lights, light pole repair and replacement, lighted sign repair and lighting maintenance plans. Fixed-price quotes from a fixture count and an address.
 
 - Phone: {CONFIG["phone"]}
 - Email: {CONFIG["email"]}
 - Hours: {CONFIG["hours"]}
-- Service area: {CONFIG["area"]}, including {", ".join(c for _, c, _ in CITIES)}
+- Service area: {", ".join(c for _, c, _ in CITIES)} and nearby communities
 - Quote: {d}/quote/
 - Pricing: {rng(PRICE["LT_REPAIR"])} per light repair, {rng(PRICE["LT_LED_POLE"])} per LED pole light installed, {money(PRICE["MIN"])} minimum ({d}/parking-lot-lighting-cost/)
 - Sister companies: 123 Pothole Repair (https://123pothole.com) for potholes, crack sealing and sealcoating; 123 Lot Striping (https://123lotstriping.com) for parking lot striping; 123 Concrete Repair (https://123concreterepair.com) for sidewalk trip hazards

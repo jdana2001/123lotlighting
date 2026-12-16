@@ -36,7 +36,7 @@ export function emailShell(inner) {
   <div style="max-width:600px;margin:0 auto;padding:20px">
     <div style="background:${INK};color:#fff;padding:14px 18px;border-radius:10px 10px 0 0;font-weight:700;font-size:18px"><span style="background:${ORANGE};padding:2px 7px;border-radius:4px;margin-right:6px">123</span>Lot Lighting</div>
     <div style="background:#fff;padding:20px 18px;border-radius:0 0 10px 10px;border:1px solid ${LINE};border-top:0;line-height:1.5">${inner}</div>
-    <p style="color:${MUTE};font-size:12px;text-align:center;margin-top:14px">123 Lot Lighting · DuPage and Will County, Illinois · 123lotlighting.com</p>
+    <p style="color:${MUTE};font-size:12px;text-align:center;margin-top:14px">123 Lot Lighting · 123lotlighting.com</p>
   </div></body></html>`;
 }
 export const button = (href, label) =>

@@ -176,7 +176,7 @@ function shell(B, inner) {
   <div style="max-width:600px;margin:0 auto;padding:20px">
     <div style="background:#1d1d1b;color:#fff;padding:14px 18px;border-radius:10px 10px 0 0;font-weight:700;font-size:18px"><span style="background:#e2581a;padding:2px 7px;border-radius:4px;margin-right:6px">123</span>${rest}</div>
     <div style="background:#fff;padding:20px 18px;border-radius:0 0 10px 10px;border:1px solid #e4e2dc;border-top:0;line-height:1.5">${inner}</div>
-    <p style="color:#6b6a66;font-size:12px;text-align:center;margin-top:14px">${esc(B.legal)} · DuPage and Will County, Illinois</p>
+    <p style="color:#6b6a66;font-size:12px;text-align:center;margin-top:14px">${esc(B.legal)}</p>
   </div></body></html>`;
 }
 

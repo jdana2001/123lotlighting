@@ -32,7 +32,7 @@ def sub_page(sub, sub_hero, phone_link):
 ''' if sub.get("methods") else "")
     api = f' data-api="{html.escape(sub["api"])}"' if sub.get("api") else ""
     return (sub_hero(f"Subcontract with {name}",
-                     f"We sell {sub['work']} to {sub['customers']} across DuPage and Will County. "
+                     f"We sell {sub['work']} to {sub['customers']}. "
                      "You do the work. No sales time, no chasing customers.",
                      kicker="For contractors", buttons=False)
             + f'''<section class="section"><div class="wrap">
