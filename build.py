@@ -180,6 +180,25 @@ def breadcrumb_schema(path, name):
 # ---------------------------------------------------------------------------
 # Site structure
 # ---------------------------------------------------------------------------
+# Sister divisions: the other 123 divisions, each with its own site.
+# Colors match each site's styles.css: (brand, brand hover, text on brand, accent on dark).
+SISTERS = [
+    ('123 Pothole Repair', 'https://123pothole.com', '123pothole.com',
+     'Pothole repair, crack sealing, sealcoating, catch basins and curbs.',
+     ('#D9530A', '#A63E06', '#ffffff', '#F2874A'), 'sister-pothole', 'A pothole patched on a commercial parking lot'),
+    ('123 Lot Striping', 'https://123lotstriping.com', '123lotstriping.com',
+     'Parking lot striping, ADA stalls, fire lanes and curb painting.',
+     ('#FFC21A', '#E6AC00', '#1f2125', '#FFC21A'), 'sister-striping', 'A freshly striped parking lot'),
+    ('123 Concrete Repair', 'https://123concreterepair.com', '123concreterepair.com',
+     'Sidewalk trip-hazard shaving and concrete slab lifting.',
+     ('#6B6259', '#4F4841', '#ffffff', '#A89E93'), 'sister-concrete', 'A raised sidewalk edge, a trip hazard, marked for repair'),
+]
+
+
+def sister_vars(c):
+    return f"--sb:{c[0]};--sb-d:{c[1]};--sb-t:{c[2]};--sb-a:{c[3]}"
+
+
 SERVICES = [
     ("parking-lot-light-repair", "Parking Lot Light Repair",
      "Lights out, flickering or cycling on and off? We find the cause and fix it, from lamps and drivers to photocells and wiring."),
@@ -264,6 +283,7 @@ def footer():
     <div><h4>Who we serve</h4><ul>{ind}</ul></div>
     <div><h4>Service area</h4><ul>{cty}<li><a href="/service-area/">All areas</a></li></ul></div>
   </div>
+  <div class="foot-sisters"><span class="foot-sisters-label">Sister divisions</span>{"".join(f'<a class="foot-sister" style="{sister_vars(c)}" href="{u}">{n}</a>' for n, u, _, _, c, *_ in SISTERS)}</div>
   <div class="foot-bottom"><span>© 2026 123 Lot Lighting, a 123 Pothole Repair, LLC company</span><span><a href="/subcontractors/">Subcontractors</a> · <a href="/privacy/">Privacy</a></span></div>
 </div></footer>'''
 
@@ -433,6 +453,21 @@ def svc_card(s, t, d):
             f'<span class="svc-card-desc">{d}</span><span class="svc-card-more">Details &rarr;</span></span></a></li>')
 
 
+SISTERS_SECTION = (
+    '<section class="section sisters-sec"><div class="wrap">'
+    '<p class="kicker">The 123 family</p>'
+    '<h2>More for your lot, through our sister divisions</h2>'
+    '<p class="intro">Each of these has its own dedicated 123 division. Same owners, same fixed-price quotes, '
+    'one point of contact. Visit their sites, or mention it on our <a href="/quote/">quote form</a> and we\'ll bundle it in.</p>'
+    '<ul class="sisters">'
+    + "".join(f'<li><a class="sister-card" style="{sister_vars(c)}" href="{u}">'
+              f'<span class="sister-stripe" aria-hidden="true"></span>'
+              f'{photo(img, alt, "sister-img")}<span class="sister-body">'
+              f'<span class="sister-name"><span class="sister-mark">123</span>{n[4:]}</span>'
+              f'<span class="sister-desc">{d}</span><span class="sister-url">Visit {dom} &rarr;</span></span></a></li>'
+              for n, u, dom, d, c, img, alt in SISTERS)
+    + '</ul></div></section>')
+
 services_cards = '<ul class="svc-cards">' + "".join(svc_card(*x) for x in SERVICES) + '</ul>'
 
 services_rows = "".join(
@@ -473,6 +508,8 @@ add("/", "Parking Lot Light Repair & LED Upgrades | 123 Lot Lighting",
   <h2>Services</h2>
   {services_cards}
 </div></section>
+
+{SISTERS_SECTION}
 
 <section class="section"><div class="wrap">
   <h2>How it works</h2>
