@@ -425,6 +425,16 @@ FAQ_MORE = ("Can you fix the pavement and lines at the same time?",
             "fill potholes, seal cracks, sealcoat and restripe. Add it all on one quote form and get one price.")
 HOME_FAQ = [FAQ_COST, FAQ_WHY_OUT, FAQ_LED, FAQ_DAY, FAQ_OPEN, FAQ_WRONG_TIME, FAQ_QUOTE, FAQ_MORE]
 
+def svc_card(s, t, d):
+    img = photo(s, t + " at a commercial property", "svc-card-img")
+    media = img or f'<span class="svc-card-ph">{ICONS[s]}</span>'
+    return (f'<li><a class="svc-card" href="/{s}/"><span class="svc-card-media">{media}</span>'
+            f'<span class="svc-card-body"><span class="svc-card-title">{t}</span>'
+            f'<span class="svc-card-desc">{d}</span><span class="svc-card-more">Details &rarr;</span></span></a></li>')
+
+
+services_cards = '<ul class="svc-cards">' + "".join(svc_card(*x) for x in SERVICES) + '</ul>'
+
 services_rows = "".join(
     f'<div class="service-row">{ICONS[s]}<h3><a href="/{s}/">{t}</a></h3><p>{d}</p><a class="more" href="/{s}/">Details</a></div>'
     for s, t, d in SERVICES
@@ -461,7 +471,7 @@ add("/", "Parking Lot Light Repair & LED Upgrades | 123 Lot Lighting",
 
 <section class="section section-alt"><div class="wrap">
   <h2>Services</h2>
-  <div class="services">{services_rows}</div>
+  {services_cards}
 </div></section>
 
 <section class="section"><div class="wrap">
@@ -493,7 +503,7 @@ add("/", "Parking Lot Light Repair & LED Upgrades | 123 Lot Lighting",
 add("/services/", "Parking Lot Lighting Services | 123 Lot Lighting",
     "Parking lot light repair, LED upgrades, wall packs, light pole replacement, lighted sign repair and lighting maintenance.",
     sub_hero("Parking lot lighting services", "Everything that lights up a parking lot, from the pole heads to the sign out front.")
-    + f'<section class="section"><div class="wrap"><div class="services">{services_rows}</div>'
+    + f'<section class="section"><div class="wrap">{services_cards}'
     + '<p style="margin-top:24px">Wondering what it costs? See our <a href="/parking-lot-lighting-cost/">parking lot lighting price list</a>.</p></div></section>'
     + cta_band(), crumb="Services")
 
