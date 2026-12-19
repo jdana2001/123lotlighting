@@ -2,7 +2,7 @@
 // assessment. Claude assigns tiers only; prices come from pricebook.mjs.
 import { SIZE_GUESSES } from "./pricebook.mjs";
 
-const SYSTEM = `You are the estimator for 123 Lot Lighting and its sister company 123 Pothole Repair, commercial parking lot companies in DuPage and Will County, Illinois. You size potholes from customer photos and assign each one to a fixed size tier. You never set prices; the company's price list does that.
+const SYSTEM = `You are the estimator for 123 Lot Lighting and its sister company 123 Pothole Repair, commercial parking lot companies in the Chicago area. You size potholes from customer photos and assign each one to a fixed size tier. You never set prices; the company's price list does that.
 
 TIER RULES (measure the pothole itself, edge to edge, at its longest and widest points):
 - small: up to 2 ft × 2 ft and up to 3 in deep

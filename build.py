@@ -28,7 +28,7 @@ CONFIG = {
     "email": "quotes@123lotlighting.com",
     "hours": "Mon–Fri 7am–5pm",
     "response": "one business day",
-    "area": "DuPage and Will County, Illinois",
+    "area": "Chicagoland, Illinois",
     # Search engine verification: paste only the content="..." code from each tool's
     # "HTML tag" verification option. Leave empty until you have it.
     "google_verification": "",   # Google Search Console
@@ -166,7 +166,12 @@ def service_schema(name, desc, path, area=None):
     return {"@context": "https://schema.org", "@type": "Service", "name": name, "serviceType": name,
             "description": desc, "url": CONFIG["domain"] + path, "provider": ref_biz(),
             "areaServed": area or [{"@type": "AdministrativeArea", "name": "DuPage County, IL"},
-                                   {"@type": "AdministrativeArea", "name": "Will County, IL"}]}
+                   {"@type": "AdministrativeArea", "name": "Will County, IL"},
+                   {"@type": "AdministrativeArea", "name": "Cook County, IL"},
+                   {"@type": "AdministrativeArea", "name": "Kane County, IL"},
+                   {"@type": "AdministrativeArea", "name": "Kendall County, IL"},
+                   {"@type": "AdministrativeArea", "name": "Lake County, IL"},
+                   {"@type": "AdministrativeArea", "name": "McHenry County, IL"}]}
 
 
 def breadcrumb_schema(path, name):
@@ -227,7 +232,7 @@ CITIES = [
     ("joliet", "Joliet",
      "From retail strips to distribution yards along I-80 and I-55, we fix pole lights, wall packs and dock lighting without interrupting operations."),
     ("aurora", "Aurora",
-     "We serve the DuPage and Will County sides of Aurora, working with retail centers, apartment communities and medical offices."),
+     "We serve all of Aurora, working with retail centers, apartment communities and medical offices."),
     ("bolingbrook", "Bolingbrook",
      "Warehouses, retail and townhome communities make up most of our Bolingbrook work, from truck-court poles to guest-parking lights."),
     ("plainfield", "Plainfield",
@@ -417,7 +422,12 @@ schema_home = {
                                              "url": f"{CONFIG['domain']}/{s}/"}} for s, t, _ in SERVICES]},
     "description": "Parking lot light repair, LED lighting upgrades, wall packs and building lights, light pole repair and replacement, lighted sign repair and lighting maintenance plans.",
     "areaServed": [{"@type": "AdministrativeArea", "name": "DuPage County, IL"},
-                   {"@type": "AdministrativeArea", "name": "Will County, IL"}],
+                   {"@type": "AdministrativeArea", "name": "Will County, IL"},
+                   {"@type": "AdministrativeArea", "name": "Cook County, IL"},
+                   {"@type": "AdministrativeArea", "name": "Kane County, IL"},
+                   {"@type": "AdministrativeArea", "name": "Kendall County, IL"},
+                   {"@type": "AdministrativeArea", "name": "Lake County, IL"},
+                   {"@type": "AdministrativeArea", "name": "McHenry County, IL"}],
 }
 if not is_ph(CONFIG["phone"]):
     schema_home["telephone"] = CONFIG["phone"]
@@ -875,7 +885,7 @@ add("/service-area/", "Service Area | 123 Lot Lighting",
     sub_hero("Service area", "The towns we serve, listed by county.")
     + f'''<section class="section"><div class="wrap">
 <h2>Cities we serve</h2><ul class="city-links">{city_list}</ul>
-<p style="margin-top:20px">Don't see your town? Ask us. <a href="/quote/">Request a quote</a>.</p>
+<p style="margin-top:20px">We also serve commercial properties across the rest of Chicagoland, including Cook, Kane, Kendall, Lake and McHenry counties. Don't see your town? Ask us. <a href="/quote/">Request a quote</a>.</p>
 </div></section>''' + cta_band())
 
 # About -----------------------------------------------------------------------
