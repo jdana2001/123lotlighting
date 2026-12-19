@@ -304,6 +304,18 @@ def aside():
   <p style="margin-top:14px">Or call {phone_link()}</p>
 </aside>'''
 
+NO_PROMPT = ("/quote/", "/thank-you/", "/privacy/", "/404.html", "/subcontractors/")
+
+
+def quote_bar(path):
+    """Phone-only bottom bar plus the slide-in script (skipped on the quote flow)."""
+    if path in NO_PROMPT:
+        return ""
+    call = (f'<a class="qb-call" href="{tel_href()}">Call</a>' if not is_ph(CONFIG["phone"]) else "")
+    return (f'<nav class="quote-bar" aria-label="Quick actions">{call}'
+            f'<a class="qb-quote" href="/quote/">Get a Quote</a></nav>'
+            '<script src="/cta.js" defer></script>')
+
 
 def page(path, title, desc, body, schema=None):
     canonical = CONFIG["domain"] + path
@@ -336,6 +348,7 @@ def page(path, title, desc, body, schema=None):
 {body}
 </main>
 {footer()}
+{quote_bar(path)}
 </body>
 </html>
 '''
@@ -1149,6 +1162,7 @@ def build():
         target.write_text(doc, encoding="utf-8")
     (OUT / "404.html").write_text(NOT_FOUND, encoding="utf-8")
     shutil.copy(SRC / "styles.css", OUT / "styles.css")
+    shutil.copy(SRC / "cta.js", OUT / "cta.js")
     shutil.copy(SRC / "subapply.js", OUT / "subapply.js")
     shutil.copy(SRC / "quote.js", OUT / "quote.js")
     if (SRC / "vendor").exists():
