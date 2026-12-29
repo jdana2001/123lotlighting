@@ -278,13 +278,13 @@ def header(path):
 def footer():
     svc = "".join(f'<li><a href="/{s}/">{t}</a></li>' for s, t, _ in SERVICES)
     ind = "".join(f'<li><a href="/{s}/">{t}</a></li>' for s, t in INDUSTRIES)
-    cty = "".join(f'<li><a href="/{s}/">{t}</a></li>' for s, t, _ in CITIES[:6])
+    cty = "".join(f'<li><a href="/{s}/">{t}</a></li>' for s, t, _ in CITIES)
     return f'''<footer class="site-foot"><div class="wrap">
   <div class="foot-grid">
     <div><h4>123 Lot Lighting</h4>
       <p>Parking lot light repair, LED upgrades, wall packs, light poles and lighted signs for commercial properties.</p>
       <p>{phone_link()}<br>{email_link()}<br>{val("hours")}</p></div>
-    <div><h4>Services</h4><ul>{svc}<li><a href="/parking-lot-lighting-cost/">Lighting cost</a></li></ul></div>
+    <div><h4>Services</h4><ul>{svc}<li><a href="/parking-lot-lighting-cost/">Lighting cost</a></li><li><a href="/services/">All services</a></li></ul></div>
     <div><h4>Who we serve</h4><ul>{ind}</ul></div>
     <div><h4>Service area</h4><ul>{cty}<li><a href="/service-area/">All areas</a></li></ul></div>
   </div>
