@@ -1180,6 +1180,8 @@ def build():
     if IMAGES.exists():
         shutil.copytree(IMAGES, OUT / "images", ignore=shutil.ignore_patterns(".gitkeep"))
     (OUT / "favicon.svg").write_text(FAVICON, encoding="utf-8")
+    # Google Search Console ownership file. Removing it un-verifies the site.
+    (OUT / "googlea4b83505ef309e01.html").write_text("google-site-verification: googlea4b83505ef309e01.html", encoding="utf-8")
     urls = "".join(f"<url><loc>{CONFIG['domain']}{p}</loc></url>" for p in PAGES if p != "/thank-you/")
     (OUT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>',
